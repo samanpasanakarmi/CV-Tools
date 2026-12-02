@@ -372,3 +372,429 @@
   justify-content:flex-end;
   margin-top:20px
 }
+
+/* =========================================
+   CV STUDIO - MODERN LIGHT DASHBOARD
+========================================= */
+
+.simple-dashboard {
+  width: 100%;
+  color: #29243d;
+  padding-top: 12px;
+}
+
+/* Welcome banner */
+
+.dashboard-welcome {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 225px;
+  padding: 27px;
+  margin: 15px 0 27px;
+  border: 1px solid #e4dcff;
+  border-radius: 19px;
+  background: linear-gradient(120deg, #f1edff 0%, #f8f6ff 65%, #eeeaff 100%);
+}
+
+.dashboard-welcome-content {
+  position: relative;
+  z-index: 1;
+  max-width: 390px;
+}
+
+.dashboard-label {
+  display: block;
+  color: #7965c9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.dashboard-welcome h2 {
+  color: #29243d;
+  font-size: clamp(23px, 3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+}
+
+.dashboard-welcome p {
+  color: #716b86;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 340px;
+}
+
+.dashboard-create {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 19px;
+  margin-top: 19px;
+  border: 1px solid #6957d9;
+  border-radius: 10px;
+  background: #6957d9;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  box-shadow: 0 5px 13px #6957d926;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.dashboard-create:hover {
+  background: #5845c5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #6957d936;
+}
+
+.dashboard-create span {
+  font-size: 18px;
+  line-height: 12px;
+}
+
+.dashboard-decoration {
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  margin: 0 15px;
+  border-radius: 32px;
+  background: #ffffff99;
+  transform: rotate(8deg);
+}
+
+.dashboard-decoration-icon {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 96px;
+  border: 2px solid #c8baff;
+  border-radius: 10px;
+  background: white;
+  color: #6957d9;
+  font-size: 25px;
+  font-weight: 850;
+  box-shadow: 0 8px 20px #6957d91a;
+}
+
+/* Section headings */
+
+.dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 15px;
+}
+
+.dashboard-section-heading .dashboard-label {
+  margin-bottom: 5px;
+}
+
+.dashboard-section-heading h3 {
+  color: #29243d;
+  font-size: 18px;
+  letter-spacing: -.5px;
+  margin: 0;
+}
+
+.dashboard-recent-heading {
+  margin-top: 30px;
+}
+
+.dashboard-text-button {
+  border: 0;
+  background: transparent;
+  color: #6957d9;
+  font-size: 11px;
+  font-weight: 750;
+  padding: 8px 0;
+}
+
+.dashboard-text-button:hover {
+  text-decoration: underline;
+}
+
+/* Statistics */
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboard-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 17px 14px;
+  border: 1px solid #eceaf2;
+  border-radius: 14px;
+  background: #fff;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.dashboard-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #29243d0d;
+}
+
+.dashboard-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.dashboard-stat-icon.purple {
+  background: #f0ecff;
+  color: #6957d9;
+}
+
+.dashboard-stat-icon.blue {
+  background: #eaf3ff;
+  color: #4285cb;
+}
+
+.dashboard-stat-icon.green {
+  background: #e8f7ef;
+  color: #28966b;
+}
+
+.dashboard-stat strong {
+  color: #29243d;
+  font-size: 25px;
+  letter-spacing: -.8px;
+}
+
+.dashboard-stat span {
+  color: #858094;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* Recent CV cards */
+
+.dashboard-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.dashboard-cv-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #eceaf2;
+  border-radius: 13px;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.dashboard-cv-card:hover {
+  border-color: #c9bdf8;
+  box-shadow: 0 5px 16px #6957d910;
+  transform: translateY(-2px);
+}
+
+.dashboard-cv-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 49px;
+  flex-shrink: 0;
+  border: 1px solid #e6dfff;
+  border-radius: 8px;
+  background: #f4f0ff;
+  color: #6957d9;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.dashboard-cv-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-cv-info strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #302b40;
+  font-size: 12px;
+}
+
+.dashboard-cv-info span {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #918ca0;
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+.dashboard-edit-button {
+  flex-shrink: 0;
+  border: 1px solid #e4ddff;
+  border-radius: 8px;
+  background: #f8f6ff;
+  color: #6957d9;
+  padding: 9px 11px;
+  font-size: 10px;
+  font-weight: 750;
+  transition: background .2s;
+}
+
+.dashboard-edit-button:hover {
+  background: #eee9ff;
+}
+
+/* Empty state */
+
+.dashboard-empty {
+  padding: 30px 18px;
+  border: 1px dashed #d9d2f3;
+  border-radius: 15px;
+  background: #faf9ff;
+  text-align: center;
+}
+
+.dashboard-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 13px;
+  border-radius: 14px;
+  background: #eee9ff;
+  color: #6957d9;
+  font-size: 27px;
+}
+
+.dashboard-empty h3 {
+  color: #302b40;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.dashboard-empty p {
+  color: #898398;
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.dashboard-empty-button {
+  margin-top: 16px;
+}
+
+/* Helpful tip */
+
+.dashboard-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #e5e0ff;
+  border-radius: 13px;
+  background: #f8f6ff;
+}
+
+.dashboard-tip-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #e9e3ff;
+  color: #6957d9;
+  font-size: 16px;
+}
+
+.dashboard-tip strong {
+  display: block;
+  color: #443875;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.dashboard-tip p {
+  color: #827b98;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Profile shortcut */
+
+.dashboard-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 17px;
+}
+
+.dashboard-footer-actions button {
+  border: 0;
+  background: transparent;
+  color: #8174bd;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+  .dashboard-welcome {
+    min-height: 195px;
+    padding: 20px;
+  }
+
+  .dashboard-decoration {
+    width: 85px;
+    height: 85px;
+    margin: 0 3px;
+  }
+
+  .dashboard-decoration-icon {
+    width: 60px;
+    height: 70px;
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 530px) {
+  .dashboard-welcome {
+    padding: 19px;
+  }
+
+  .dashboard-decoration {
+    display: none;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-cv-card {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-edit-button {
+    margin-left: auto;
+  }
+}
