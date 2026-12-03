@@ -27,17 +27,40 @@
  <button type="submit" class="btn btn-primary full-width" data-busy-control="1">Update password</button></form>
  <p id="reset-message" class="hint" role="status" aria-live="polite"></p></div>
 </section>
-<div id="workspace" class="app-shell" hidden>
- <aside class="editor-pane no-print">
+<div id="workspace" class="app-shell" data-view="edit" data-sidebar="expanded" hidden>
+ <aside class="workspace-sidebar no-print" aria-label="Workspace controls">
+  <div class="sidebar-heading">
+   <span class="sidebar-label">WORKSPACE</span>
+   <button id="toggle-sidebar" class="btn sidebar-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="workspace-nav">☰</button>
+  </div>
+  <nav id="workspace-nav" class="workspace-nav" aria-label="Workspace navigation">
+   <button id="nav-dashboard" title="Overview" class="btn" type="button"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Overview</span></button>
+   <button id="nav-profile" title="My Profile" class="btn btn-primary" type="button"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">My Profile</span></button>
+   <button id="nav-cvs" title="My CVs" class="btn" type="button"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">My CVs</span></button>
+   <button id="nav-ai" class="btn" type="button" hidden disabled><span class="nav-icon" aria-hidden="true">✦</span><span class="nav-label">AI Builder</span></button>
+   <button id="nav-account" title="Account" class="btn" type="button"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Account</span></button>
+  </nav>
+  <div id="workspace-view-controls" class="workspace-view-controls" hidden aria-label="Editor view">
+   <span class="sidebar-label">VIEW</span>
+   <button id="view-edit" title="Return to editing" class="btn" type="button" aria-pressed="true"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label"><span class="wide-view-label">Edit &amp; preview</span><span class="narrow-view-label">Edit</span></span></button>
+   <button id="view-preview" title="Preview only" class="btn" type="button" aria-pressed="false"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label"><span class="wide-view-label">Preview only</span><span class="narrow-view-label">Preview</span></span></button>
+  </div>
+ </aside>
+ <section id="editor-pane" class="editor-pane no-print" aria-labelledby="pane-heading" tabindex="-1">
   <div class="workspace-heading"><div class="eyebrow">YOUR PRIVATE WORKSPACE</div><h1 id="pane-heading">My Profile</h1><p id="pane-subtitle">Save your details once and reuse them in all your CVs.</p></div>
-  <nav class="workspace-nav" aria-label="Workspace navigation"><button id="nav-dashboard" class="btn" type="button">Overview</button><button id="nav-profile" class="btn btn-primary" type="button">My Profile</button><button id="nav-cvs" class="btn" type="button">My CVs</button><button id="nav-ai" class="btn" type="button" hidden disabled>✦ AI Builder</button><button id="nav-account" class="btn" type="button">Account</button></nav>
+
   <p class="autosave-status" id="autosave-status" role="status" aria-live="polite" hidden>Automatic saving is on</p>
   <p class="saved" id="save-status" aria-live="polite"></p>
-  <div id="dashboard-panel" hidden></div><div id="profile-panel"></div><div id="cvs-panel" hidden></div><div id="variant-panel" hidden></div><div id="ai-panel" hidden></div><div id="account-panel" hidden></div>
+  <div id="cv-editor-modes" class="editor-modes" hidden aria-label="CV editing mode">
+   <button id="mode-content" class="btn btn-primary" type="button" aria-pressed="true">Content</button>
+   <button id="mode-design" class="btn" type="button" aria-pressed="false">Design</button>
+  </div>
+  <div id="dashboard-panel" hidden></div><div id="profile-panel"></div><div id="cvs-panel" hidden></div><div id="variant-panel" data-mode="content" hidden></div><div id="ai-panel" hidden></div><div id="account-panel" hidden></div>
   <p class="footer-note">Account data is saved to Supabase and protected by database Row Level Security. Verify access controls before inviting real users.</p>
- </aside>
+ </section>
 
- <main id="preview-pane" class="preview-pane">
+ <main id="preview-pane" class="preview-pane" tabindex="-1" aria-labelledby="preview-title">
+  <p id="preview-save-status" class="autosave-status preview-save-status no-print" role="status" aria-live="polite" hidden>Automatic saving is on</p>
   <!-- Completion and the live preview share one workspace grid column. -->
   <section id="cv-completion" class="cv-completion no-print" hidden>
 
@@ -52,7 +75,7 @@
     </p>
 
   </section>
-  <div class="preview-toolbar no-print"><div><div class="eyebrow">LIVE PREVIEW</div><h2 id="preview-title">Your CV</h2></div><div class="preview-options"><button id="export-pdf" class="btn btn-primary" type="button">Save PDF</button><button id="export-txt" class="btn" type="button">TXT</button><button id="export-json" class="btn" type="button">JSON</button></div></div><div id="preview" class="preview-stage"></div><p class="preview-help no-print">To export PDF, choose <strong>Save as PDF</strong> in your browser's print dialog. CV information is not sent to a separate PDF service.</p></main>
+  <div class="preview-toolbar no-print"><div><div class="eyebrow">LIVE PREVIEW</div><h2 id="preview-title">Your CV</h2></div><div class="preview-options"><button id="export-pdf" class="btn btn-primary" type="button">Save PDF</button><button id="export-txt" class="btn" type="button">TXT</button><button id="export-json" class="btn" type="button">JSON</button></div></div><div class="preview-size-controls no-print"><label for="preview-size">Preview width</label><select id="preview-size"><option value="100">Fit width</option><option value="85">85%</option><option value="70">70%</option></select></div><div id="preview" class="preview-stage" data-size="100"></div><p class="preview-help no-print">To export PDF, choose <strong>Save as PDF</strong> in your browser's print dialog. CV information is not sent to a separate PDF service.</p></main>
 </div>
 <dialog id="new-cv-dialog" class="new-cv-dialog no-print" aria-labelledby="new-cv-heading">
  <form id="new-cv-form">

@@ -1,0 +1,241 @@
+/* Workspace layout only: keep the original CV template and print styles intact. */
+:root {
+  --studio-navy: #112842;
+  --studio-primary: #176686;
+  --studio-soft: #e9f5f8;
+  --studio-border: #dbe7ed;
+  --studio-muted: #536e83;
+  --studio-canvas: #f2f5f8;
+}
+.workspace-sidebar {
+  background: #fff;
+  padding: 18px 12px;
+  min-width: 0;
+  border-right: 1px solid var(--studio-border);
+}
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sidebar-label {
+  color: var(--studio-muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+.sidebar-toggle { min-width: 36px; padding: 8px; }
+.workspace-sidebar .workspace-nav,
+.workspace-view-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.workspace-sidebar .btn:not(.sidebar-toggle) {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  min-height: 42px;
+}
+.nav-icon { flex: 0 0 18px; text-align: center; font-size: 17px; }
+.narrow-view-label { display: none; }
+.workspace-view-controls {
+  border-top: 1px solid var(--studio-border);
+  padding-top: 15px;
+}
+.workspace-view-controls .btn[aria-pressed="true"] {
+  background: var(--studio-soft);
+  border-color: #a4c3d8;
+  color: var(--studio-navy);
+}
+.editor-modes {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--studio-border);
+  padding-bottom: 10px;
+  margin: 12px 0;
+}
+.editor-modes .btn { flex: 1; }
+#variant-panel[data-mode="content"] > [data-editor-group="design"],
+#variant-panel[data-mode="design"] > .form-section:not([data-editor-group="design"]),
+#variant-panel[data-mode="design"] > .tip { display: none; }
+.preview-save-status { max-width: 880px; margin: 0 auto 12px; }
+.app-shell[data-view="edit"] .preview-save-status { display: none; }
+.preview-size-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 880px;
+  margin: 0 auto 12px;
+  color: var(--studio-muted);
+  font-size: 12px;
+}
+.preview-size-controls select {
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  padding: 7px;
+  background: #fff;
+  color: var(--studio-navy);
+}
+
+@media screen {
+  .app-shell,
+  .app-shell.single-column {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+  .app-shell.single-column #dashboard-panel,
+  .app-shell.single-column #cvs-panel,
+  .app-shell.single-column #account-panel { max-width: none; }
+  .app-shell.single-column .editor-pane {
+    padding: 26px clamp(20px, 3vw, 46px) 40px;
+  }
+  .app-shell .editor-pane { min-width: 0; }
+  .preview-pane { background: var(--studio-canvas); }
+  .preview-options { flex-wrap: wrap; gap: 8px; }
+  .preview-toolbar h2 { overflow-wrap: anywhere; }
+  .preview-toolbar > div:first-child { min-width: 0; }
+  .preview-stage[data-size="85"] { width: 85%; }
+  .preview-stage[data-size="70"] { width: 70%; }
+  .dashboard-welcome-content { max-width: 600px; }
+  .dashboard-welcome p { max-width: 540px; }
+  .dashboard-recent-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+  }
+  .dashboard-empty { grid-column: 1 / -1; }
+  .dashboard-cv-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-content: start;
+  }
+  .dashboard-cv-icon {
+    width: 100%;
+    height: 128px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    font-size: 21px;
+    background: #f4f8fa;
+  }
+  .mini-document-lines {
+    width: 50px;
+    height: 24px;
+    background: repeating-linear-gradient(to bottom, #a4c3d8 0 2px, transparent 2px 6px);
+  }
+  .dashboard-cv-info strong { font-size: 14px; }
+  .dashboard-cv-info span { font-size: 12px; }
+  .dashboard-edit-button { width: 100%; margin: 0; font-size: 12px; }
+  .dashboard-stat { padding: 20px; }
+  .app-shell:not(.single-column)[data-view="preview"] .editor-pane { display: none; }
+}
+
+/* Desktop: three explicit columns, with independently scrolling content panes. */
+@media screen and (min-width: 1100px) {
+  .app-shell,
+  .app-shell.single-column {
+    --sidebar-width: 190px;
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 44fr) minmax(0, 56fr);
+    grid-template-areas: "sidebar editor preview";
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
+    min-height: 0;
+    overflow: hidden;
+  }
+  .app-shell[data-sidebar="collapsed"] { --sidebar-width: 66px; }
+  .app-shell.single-column {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-areas: "sidebar editor";
+  }
+  .app-shell:not(.single-column)[data-view="preview"] {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-areas: "sidebar preview";
+  }
+  .workspace-sidebar { grid-area: sidebar; overflow-y: auto; }
+  .app-shell .editor-pane { grid-area: editor; overflow-y: auto; padding: 24px clamp(18px, 2vw, 38px) 40px; }
+  .preview-pane { grid-area: preview; overflow: auto; padding: 24px clamp(18px, 2vw, 38px) 40px; }
+  .app-shell[data-sidebar="collapsed"] .sidebar-heading { justify-content: center; }
+  .app-shell[data-sidebar="collapsed"] .sidebar-label { display: none; }
+  .app-shell[data-sidebar="collapsed"] .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .app-shell[data-sidebar="collapsed"] .workspace-sidebar .btn { justify-content: center; padding: 8px; }
+  .app-shell:not(.single-column) .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-shell:not(.single-column) .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Tablet: navigation across the top, two columns where space permits. */
+@media screen and (max-width: 1099px) {
+  .app-shell, .app-shell.single-column {
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    grid-template-areas: "sidebar sidebar" "editor preview";
+    min-height: calc(100vh - 72px);
+  }
+  .app-shell.single-column {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "sidebar" "editor";
+  }
+  .app-shell:not(.single-column)[data-view="preview"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "sidebar" "preview";
+  }
+  .workspace-sidebar {
+    grid-area: sidebar;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-right: 0;
+    border-bottom: 1px solid var(--studio-border);
+    padding: 10px 16px;
+  }
+  .sidebar-heading, .workspace-view-controls .sidebar-label { display: none; }
+  .workspace-sidebar .workspace-nav, .workspace-view-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0;
+    gap: 6px;
+  }
+  .workspace-view-controls { margin-top: 10px; padding-top: 10px; }
+  .workspace-sidebar .btn:not(.sidebar-toggle) { min-height: 38px; padding: 8px 10px; }
+  .app-shell .editor-pane { grid-area: editor; }
+  .preview-pane { grid-area: preview; }
+}
+@media screen and (max-width: 760px) {
+  .app-shell, .app-shell.single-column {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "sidebar" "editor";
+    min-height: calc(100vh - 66px);
+  }
+  .app-shell:not(.single-column)[data-view="edit"] .preview-pane { display: none; }
+  .wide-view-label { display: none; }
+  .narrow-view-label { display: inline; }
+  .workspace-sidebar .workspace-nav .btn { flex: 1 1 auto; justify-content: center; }
+  .workspace-view-controls .btn { flex: 1; justify-content: center; }
+  .dashboard-stat { padding: 12px; }
+  .preview-stage[data-size="85"], .preview-stage[data-size="70"] { min-width: min(100%, 280px); }
+}
+
+/* Printing always uses the original full-width CV, regardless of screen controls. */
+@media print {
+  .workspace-sidebar, .editor-modes, .preview-size-controls { display: none !important; }
+  .app-shell, .preview-pane, .preview-stage { height: auto !important; overflow: visible !important; }
+  .preview-stage { width: 100% !important; }
+}

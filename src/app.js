@@ -6,6 +6,7 @@ import { registerAccount } from './controllers/account.js';
 import { registerProfile } from './controllers/profile.js';
 import { registerCvs } from './controllers/cvs.js';
 import { registerExports } from './controllers/export.js';
+import { registerWorkspaceLayout } from './ui/workspace-layout.js';
 
 registerAuth();
 registerNavigation();
@@ -14,4 +15,5 @@ registerAccount();
 registerProfile();
 registerCvs();
 registerExports();
+registerWorkspaceLayout();
 boot();

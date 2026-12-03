@@ -20,6 +20,7 @@ Job seekers often re-enter the same personal information when preparing CVs for 
 | Reusable profile | Personal details, work history, education, projects, skills, languages, certifications and optional photo |
 | Tailored CVs | Create, edit, duplicate and delete multiple job-specific CVs; choose individual entries and contact visibility |
 | Appearance | Nine templates, accent colors and optional photo in two templates |
+| Workspace | Full-width responsive layout, collapsible desktop navigation, separate editor/preview scrolling, Content/Design modes and preview-only mode |
 | Customization | Up to 20 custom heading/text fields per CV, section reordering and reset; two-column template keeps its existing column groups |
 | Saving | Debounced cloud autosave (1.5 seconds), save status, manual Save now, flush on navigation/logout |
 | Export | Browser Print / Save as PDF, TXT, JSON and full account data backup |

@@ -9,6 +9,7 @@ import { renderDashboard, renderVariants } from './dashboard-view.js';
 import { renderAccount } from './account-view.js';
 import { renderAi } from './ai-view.js';
 import { renderVariant as renderCvView } from './cv-view.js';
+import { syncWorkspaceLayout } from './workspace-layout.js';
 // Select the correct screen and update the live preview.
 export function getPreviewCv(){
   if(state.active && state.screen==='editor')return composeCv(state.master,state.active);
@@ -35,9 +36,14 @@ export function renderUI(){
   for(const id of ['export-pdf','export-txt','export-json'])el(id).disabled=(isAi&&!!state.aiDraft);
   el('preview-pane').hidden=!withPreview;
   el('workspace').classList.toggle('single-column',!withPreview);
+  syncWorkspaceLayout(state.screen, withPreview);
   el('pane-heading').textContent=isDashboard?'Overview':isProfile?'My Profile':isCvs?'My CVs':isAccount?'Account & privacy':isAi?'AI Smart CV Builder':'Edit tailored CV';
   el('pane-subtitle').textContent=isDashboard?'Your CVs, without the clutter.':isProfile?'Enter once, reuse in every CV.':isCvs?'Build different CVs for different companies.':isAccount?'Control your password and CV data.':isAi?'Tailor an accurate CV to a real job advert, then review before saving.':'Customize this job application, without retyping personal details.';
-  for(const [key,selected] of [['dashboard',isDashboard],['profile',isProfile],['cvs',isCvs||isEditor],['ai',isAi],['account',isAccount]])el(`nav-${key}`).className='btn '+(selected?'btn-primary':'');
+  for(const [key,selected] of [['dashboard',isDashboard],['profile',isProfile],['cvs',isCvs||isEditor],['ai',isAi],['account',isAccount]]) {
+    const button = el(`nav-${key}`);
+    button.className = 'btn ' + (selected ? 'btn-primary' : '');
+    button.setAttribute('aria-current', selected ? 'page' : 'false');
+  }
   if(isDashboard)renderDashboard(state.master, state.variants);
   if(isProfile)renderProfile(state.master);
   if(isCvs)renderVariants(state.variants);

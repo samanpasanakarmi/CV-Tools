@@ -36,7 +36,7 @@ export function renderVariant(master, active){
   html+=field('target_role','Position applying for',active.target_role,{kind:'meta',key:'target_role'});
   html+=field('headline','CV-specific headline (optional)',c.headline,{kind:'variant',key:'headline'});
   html+=field('summary','CV-specific summary (optional)',c.summary,{kind:'variant',key:'summary'},true);
-  html+='</div></section><section class="form-section"><div class="form-section-header"><div><h3>Choose CV template</h3><small>Four without photo, two with optional photo</small></div></div><div class="template-grid">';
+  html+='</div></section><section class="form-section" data-editor-group="design"><div class="form-section-header"><div><h3>Choose CV template</h3><small>Seven without photo, two with optional photo</small></div></div><div class="template-grid">';
   for(const [value,label] of Object.entries(TEMPLATES)){
     const photo=PHOTO_TEMPLATES.includes(value);
     html+=`<label class="template-option ${c.template===value?'chosen':''}"><input type="radio" name="cv-template" data-kind="template" value="${value}" ${c.template===value?'checked':''}><span class="template-mini ${esc(value)}"><i></i><b></b><em></em><u></u></span><strong>${esc(label)}</strong><small>${photo?'Optional photo':'No photo'}</small></label>`;
