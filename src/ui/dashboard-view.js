@@ -80,7 +80,7 @@ export function renderDashboard(master, variants) {
 
       html += `
         <article class="dashboard-cv-card">
-          <div class="dashboard-cv-icon" aria-hidden="true">CV</div>
+          <div class="dashboard-cv-icon" aria-hidden="true">CV<span class="mini-document-lines"></span></div>
 
           <div class="dashboard-cv-info">
             <strong>${esc(cv.title || 'Untitled CV')}</strong>

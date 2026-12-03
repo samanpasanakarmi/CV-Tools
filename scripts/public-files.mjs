@@ -37,6 +37,7 @@ export const PUBLIC_FILES = Object.freeze([
   'src/ui/ai-view.js',
   'src/ui/cv-view.js',
   'src/ui/render.js',
+  'src/ui/workspace-layout.js',
   'src/controllers/saving.js',
   'src/controllers/navigation.js',
   'src/controllers/auth.js',
@@ -54,4 +55,5 @@ export const PUBLIC_FILES = Object.freeze([
   'styles/ai.css',
   'styles/additional-templates.css',
   'styles/editor-feedback.css',
+  'styles/modern-workspace.css',
 ]);

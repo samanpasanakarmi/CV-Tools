@@ -22,3 +22,5 @@ Root documents: [Project README](../README.md), [Changelog](../CHANGELOG.md), [C
 Existing evidence files have not been revalidated for personal information or current appearance. Keep confidential course/customer evidence in approved private storage. Old paths can be recovered from Git history; current links use the organized folders.
 
 For developers and code reviewers: [Code walkthrough and module map](technical/CODE_GUIDE.md).
+
+Current UI milestone: [Modern workspace and acceptance checklist](project/MODERN_WORKSPACE.md).

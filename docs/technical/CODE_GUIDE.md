@@ -70,3 +70,7 @@ All API helpers receive the same CloudApi object. This keeps the access token, r
 Run npm run check and npm run build. The tests verify static asset availability, the module graph, and a simulated core UI journey in addition to existing model/API tests. Live browser, print rendering and Supabase behavior still need manual acceptance testing.
 
 This refactor is intended to preserve functionality and data contracts. It does not redesign the application, change database policies, or enable AI. See [architecture](ARCHITECTURE.md) and [test plan](../testing/TEST_PLAN.md).
+
+## Modern workspace layout
+
+[workspace-layout.js](../../src/ui/workspace-layout.js) controls screen-only navigation, editor mode and preview width. [modern-workspace.css](../../styles/modern-workspace.css) defines the responsive grid and independent desktop scrolling. Existing CV template and print styles remain separate. Display choices are transient and reset on logout; they do not change saved CV data.

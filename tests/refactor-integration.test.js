@@ -71,6 +71,7 @@ test('core controllers preserve login, profile saving, CV editing and logout beh
     addEventListener(name,fn){this.listeners.set(name,fn);},
     replaceChildren(){this.innerHTML='';this.textContent='';},
     reset(){},close(){},querySelectorAll(){return [];},
+    setAttribute(name,value){this[name]=value;},
     async fire(name,event={}){const listener=this.listeners.get(name);assert.ok(listener,name);return listener(event);}
   });
   const el=id=>{
@@ -126,6 +127,20 @@ test('core controllers preserve login, profile saving, CV editing and logout beh
   assert.equal(el('cv-completion').hidden,false);
   assert.equal(el('preview-pane').hidden,false);
   assert.match(el('variant-panel').innerHTML,/Custom fields/);
+  assert.match(el('variant-panel').innerHTML,/data-editor-group="design"/);
+  await el('mode-design').fire('click');
+  assert.equal(el('variant-panel').dataset.mode,'design');
+  await el('mode-content').fire('click');
+  assert.equal(el('variant-panel').dataset.mode,'content');
+  await el('view-preview').fire('click');
+  assert.equal(el('workspace').dataset.view,'preview');
+  assert.equal(el('preview-save-status').hidden,false);
+  await el('view-edit').fire('click');
+  assert.equal(el('workspace').dataset.view,'edit');
+  await el('toggle-sidebar').fire('click');
+  assert.equal(el('workspace').dataset.sidebar,'collapsed');
+  await el('preview-size').fire('change',{target:{value:'70'}});
+  assert.equal(el('preview').dataset.size,'70');
   await el('variant-panel').fire('click',{target:{closest:()=>({dataset:{action:'add-custom'}})}});
   const id=state.active.document.customFields[0].id;
   for(const [key,value] of [['label','Awards'],['value','Fictional award']]){
@@ -135,10 +150,15 @@ test('core controllers preserve login, profile saving, CV editing and logout beh
   await autosave.flush();
   assert.equal(writes.at(-1)[0],'cv');
   assert.equal(writes.at(-1)[1].document.customFields[0].label,'Awards');
+  assert.equal(el('preview-save-status').textContent,el('autosave-status').textContent);
   await el('signout').fire('click');
   assert.equal(state.master.profile.name,'');
   assert.equal(state.active,null);
   assert.deepEqual(state.variants,[]);
   assert.equal(el('workspace').hidden,true);
   assert.equal(el('preview').innerHTML,'');
+  assert.equal(el('workspace').dataset.sidebar,'expanded');
+  assert.equal(el('preview').dataset.size,'100');
+  assert.equal(el('cv-percent').textContent,'0%');
+  assert.equal(el('preview-save-status').hidden,true);
 });
