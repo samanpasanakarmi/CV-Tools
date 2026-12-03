@@ -90,7 +90,8 @@
   border: 1px solid #dce6ed;
   border-radius: 12px;
   padding: 16px;
-  margin-bottom: 16px;
+  max-width: 880px;
+  margin: 0 auto 16px;
   color: #235d80;
 }
 
