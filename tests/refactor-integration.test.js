@@ -105,9 +105,13 @@ test('core controllers preserve login, profile saving, CV editing and logout beh
   await el('auth-form').fire('submit',{preventDefault(){}});
   assert.equal(el('workspace').hidden,false);
   assert.equal(state.screen,'dashboard');
+  assert.equal(el('cv-completion').hidden,true);
+  assert.equal(el('preview-pane').hidden,true);
   assert.match(el('dashboard-panel').innerHTML,/Fictional/);
   await el('nav-profile').fire('click');
   assert.equal(state.screen,'profile');
+  assert.equal(el('cv-completion').hidden,false);
+  assert.equal(el('preview-pane').hidden,false);
   assert.match(el('profile-panel').innerHTML,/Fictional Example/);
   await el('profile-panel').fire('input',{target:{dataset:{kind:'profile',key:'headline'},value:'Test headline'}});
   await autosave.flush();
@@ -115,8 +119,12 @@ test('core controllers preserve login, profile saving, CV editing and logout beh
   assert.equal(writes.at(-1)[1].profile.headline,'Test headline');
   assert.equal(state.dirtyMaster,false);
   await el('nav-cvs').fire('click');
+  assert.equal(el('cv-completion').hidden,true);
+  assert.equal(el('preview-pane').hidden,true);
   await el('cvs-panel').fire('click',{target:{closest:()=>({dataset:{action:'open',id:cv.id}})}});
   assert.equal(state.screen,'editor');
+  assert.equal(el('cv-completion').hidden,false);
+  assert.equal(el('preview-pane').hidden,false);
   assert.match(el('variant-panel').innerHTML,/Custom fields/);
   await el('variant-panel').fire('click',{target:{closest:()=>({dataset:{action:'add-custom'}})}});
   const id=state.active.document.customFields[0].id;
