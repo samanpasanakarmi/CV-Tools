@@ -2,6 +2,7 @@ import { state } from '../state.js';
 import { blankCv, validateExperience } from '../model.js';
 import { normalizeVariant, createAutosave } from '../workspace.js';
 import { el } from '../ui/dom.js';
+import { resetWorkspaceLayout } from '../ui/workspace-layout.js';
 // Serialize cloud saves and retain newer edits until acknowledged by the database.
 export function setBusy(value){
   state.busy=value;
@@ -22,6 +23,11 @@ export function clearPrivateState(){
   state.dirtyMaster=false;
   state.dirtyCv=false;
   state.screen='dashboard';
+  resetWorkspaceLayout();
+  el('cv-completion').hidden=true;
+  el('cv-percent').textContent='0%';
+  el('cv-progress').value=0;
+  el('cv-progress-message').textContent='Complete your CV information.';
   for(const id of ['dashboard-panel','profile-panel','cvs-panel','variant-panel','ai-panel','account-panel','preview','save-status']) el(id).replaceChildren();
   el('preview-title').textContent='Your CV';
   el('new-cv-form').reset();
@@ -29,10 +35,12 @@ export function clearPrivateState(){
 }
 
 export function saveIndicator(state,detail=''){
-  const node=el('autosave-status');
-  node.dataset.state=state;
+  const nodes=[el('autosave-status'),el('preview-save-status')];
   const messages={ready:'Automatic saving is on',unsaved:'Unsaved changes — saving soon…',saving:'Saving to your account…',saved:'All changes saved at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}),blocked:'Not saved — '+detail,error:'Not saved — use Save now to retry. '+detail};
-  node.textContent=messages[state];
+  for (const node of nodes) {
+    node.dataset.state=state;
+    node.textContent=messages[state];
+  }
 }
 function validationError(message){const error=new Error(message);
   error.validation=true;
